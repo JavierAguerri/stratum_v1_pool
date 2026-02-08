@@ -1,0 +1,18 @@
+# Build artifacts
+/target/
+
+# IDE files
+*.iml
+.idea/
+.vscode/
+.cursor/
+
+# Config files with credentials (only example should be tracked)
+*.toml
+!Cargo.toml
+!config.example.toml
+
+
+# OS files
+.DS_Store
+Thumbs.db

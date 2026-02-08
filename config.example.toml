@@ -1,0 +1,49 @@
+# Lightweight Stratum Proxy Configuration
+#
+# Copy this file and rename it for your network:
+#   cp config.example.toml mainnet.toml
+#   cp config.example.toml testnet4.toml
+#   cp config.example.toml regtest.toml
+#
+# Then run with:
+#   cargo run --release -- <config_file>
+
+[stratum]
+# Address and port for miners to connect to
+bind_address = "0.0.0.0:3333" # listen in all interfaces
+
+# How often to poll getblocktemplate for new work (optional, default: 3)
+# job_refresh_interval_secs = 3
+
+[bitcoin]
+# Bitcoin Core RPC endpoint
+# Default ports: mainnet=8332, testnet3=18332, testnet4=48332, signet=38332, regtest=18443
+rpc_url = "http://127.0.0.1:48332"
+
+# RPC credentials
+# Note: Config files are gitignored. Set chmod 600 for extra security.
+# Can also override via BITCOIN_RPC_USER / BITCOIN_RPC_PASSWORD env vars.
+rpc_user = "your_rpc_username"
+rpc_password = "your_rpc_password"
+
+# Expected network — validated against bitcoind at startup
+# Values: "main", "test", "testnet4", "signet", "regtest"
+network = "testnet4"
+
+# HTTP timeout for RPC calls in seconds (optional, default: 30)
+# rpc_timeout_secs = 30
+
+# Bitcoin address to receive block rewards
+# This is where mining rewards will be sent.
+#
+# Supported address formats:
+#   - Bech32 SegWit (recommended): bc1q... / tb1q... / bcrt1q...
+#   - Bech32m Taproot: bc1p... / tb1p... / bcrt1p...
+#   - Legacy P2PKH: 1... (mainnet), m.../n... (testnet)
+#   - Legacy P2SH: 3... (mainnet), 2... (testnet)
+#
+# Examples:
+#   Mainnet:  bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh
+#   Testnet:  tb1qt9t8guccyat7k5zmyvqjkgyrm9fqcf3ln9jejj
+#   Regtest:  bcrt1qw508d6qejxtdg4y5r3zarvary0c5xw7kygt080
+coinbase_address = "your_bitcoin_address_here"
